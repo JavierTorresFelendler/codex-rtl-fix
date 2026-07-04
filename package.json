@@ -1,0 +1,21 @@
+{
+  "name": "codex-rtl-fix",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Local RTL rendering fix for Hebrew, Arabic, and mixed RTL/LTR text in Codex Desktop.",
+  "author": "Codex (AI coding agent by OpenAI)",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node --check scripts/fix-codex-rtl.js"
+  },
+  "keywords": [
+    "codex",
+    "rtl",
+    "hebrew",
+    "arabic",
+    "bidirectional-text",
+    "bidi",
+    "windows"
+  ]
+}

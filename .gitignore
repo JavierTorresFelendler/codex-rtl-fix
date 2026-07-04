@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Local copied Codex app/profile data
+app/
+UserData/
+Codex-RTL/
+
+# Codex/Electron archives and backups
+*.asar
+*.asar.*
+*.rtl-backup
+
+# Logs and diagnostics
+*.log
+logs/
+
+# Secrets and local env
+.env
+.env.*
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
