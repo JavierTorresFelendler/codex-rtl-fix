@@ -8,8 +8,8 @@ approach in:
 - https://github.com/ArielShamay/vscode-rtl-ai-agents
 
 That project focuses on VS Code AI chat panels. Codex RTL Fix is a separate
-implementation for Codex Desktop. No source code from that repository is copied
-into this project.
+implementation for the ChatGPT/Codex desktop app. No source code from that
+repository is copied into this project.
 
 ## Project Identity
 

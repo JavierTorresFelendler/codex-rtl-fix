@@ -2,13 +2,13 @@
 
 ## Supported Use
 
-This project is intended for local, user-controlled patching of Codex Desktop
-RTL rendering behavior on Windows.
+This project is intended for local, user-controlled patching of ChatGPT/Codex
+desktop RTL rendering behavior on Windows.
 
 Do not publish or attach:
 
 - `app.asar`
-- copied Codex app folders
+- copied ChatGPT/Codex app folders
 - authentication data
 - `%LOCALAPPDATA%\OpenAI\Codex-RTL\UserData`
 - logs containing account, token, or workspace data

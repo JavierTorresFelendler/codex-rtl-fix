@@ -5,12 +5,12 @@ safe for public use.
 
 Before opening a pull request:
 
-- Do not commit Codex binaries, `app.asar`, copied app folders, user profiles, or
+- Do not commit ChatGPT/Codex binaries, `app.asar`, copied app folders, user profiles, or
   logs.
 - Keep patches dependency-free unless there is a strong reason.
 - Test `--dry-run`, install-copy mode, and direct `--status` mode when changing
   patch behavior.
 - Keep code and editor surfaces left-to-right.
 
-This project is intentionally a local patch utility, not a redistributed Codex
-build.
+This project is intentionally a local patch utility, not a redistributed
+ChatGPT/Codex build.
