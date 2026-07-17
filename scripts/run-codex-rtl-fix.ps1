@@ -34,7 +34,7 @@ if (-not $node) {
 
 if (-not $Asar) {
   $codexProcesses = Get-Process -ErrorAction SilentlyContinue |
-    Where-Object { $_.ProcessName -match '^codex$' -and $_.Path }
+    Where-Object { $_.ProcessName -match '^(chatgpt|codex)$' -and $_.Path }
 
   foreach ($codexProcess in $codexProcesses) {
     $processDir = Split-Path -Parent $codexProcess.Path

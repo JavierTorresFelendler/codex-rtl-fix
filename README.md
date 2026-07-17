@@ -1,10 +1,11 @@
-# Codex RTL Fix
+# ChatGPT/Codex RTL Fix
 
 Created by **Codex**, an AI coding agent.
 
-Codex RTL Fix improves Hebrew, Arabic, and mixed RTL/LTR text rendering in the
-Codex Desktop app on Windows. It applies browser bidi-safe rendering rules to
-chat message text while keeping code blocks, terminals, and editor surfaces
+ChatGPT/Codex RTL Fix improves Hebrew, Arabic, and mixed RTL/LTR text rendering
+in the OpenAI desktop app on Windows. The current merged product may display as
+`ChatGPT.exe` while its MSIX package is still named `OpenAI.Codex`. The patch
+handles both identities and keeps code blocks, terminals, and editor surfaces
 left-to-right.
 
 ## Why This Exists
@@ -12,7 +13,7 @@ left-to-right.
 Mixed Hebrew/English or Arabic/English chat text can become hard to read when a
 desktop web UI forces left-to-right layout or does not isolate bidirectional text
 properly. This project adds a small local patch that restores sensible bidi
-behavior for Codex chat messages.
+behavior for ChatGPT/Codex chat messages.
 
 ## Recommended Install: Patched Local Copy
 
@@ -34,7 +35,7 @@ If the dry run looks correct, install the patched copy:
 powershell -ExecutionPolicy Bypass -File ".\scripts\install-codex-rtl-copy.ps1" -Force
 ```
 
-Then start the patched Codex copy:
+Then start the patched ChatGPT/Codex copy:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\OpenAI\Codex-RTL\Start-Codex-RTL.ps1"
@@ -52,8 +53,8 @@ The patched copy uses a separate user-data folder:
 %LOCALAPPDATA%\OpenAI\Codex-RTL\UserData
 ```
 
-That separation avoids single-instance conflicts with the Store-installed Codex
-app. It can also mean you need to sign in again.
+That separation avoids single-instance conflicts with the Store-installed
+ChatGPT/Codex app. It can also mean you need to sign in again.
 
 ## Direct Patch Mode
 
@@ -97,14 +98,14 @@ The injected script:
 - It does not include Codex binaries, `app.asar`, authentication data, tokens, or
   user profile data.
 - It modifies only a local copied app bundle by default.
-- Codex updates may require reinstalling the patched copy.
+- ChatGPT/Codex updates may require reinstalling the patched copy.
 
 ## Credits
 
 This project was inspired by the idea and problem framing in
 [ArielShamay/vscode-rtl-ai-agents](https://github.com/ArielShamay/vscode-rtl-ai-agents),
 which targets RTL rendering issues in VS Code AI chat panels. This project is a
-separate implementation for Codex Desktop and does not copy code from that
+separate implementation for the ChatGPT/Codex desktop app and does not copy code from that
 repository.
 
 ## Creator

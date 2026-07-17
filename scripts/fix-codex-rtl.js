@@ -10,7 +10,7 @@ const DEFAULT_BLOCK_SIZE = 4 * 1024 * 1024;
 
 function usage() {
   console.log([
-    'Codex RTL fix for Hebrew/Arabic chat rendering',
+    'ChatGPT/Codex RTL fix for Hebrew/Arabic chat rendering',
     '',
     'Usage:',
     '  node fix-codex-rtl.js --dry-run',
@@ -129,7 +129,7 @@ function integrityFor(buffer, existing) {
   };
 }
 
-function findCodexAsarCandidates() {
+function findDesktopAppAsarCandidates() {
   const candidates = [];
   const explicitRoots = [
     process.env.ProgramW6432,
@@ -141,7 +141,7 @@ function findCodexAsarCandidates() {
     const windowsApps = path.join(root, 'WindowsApps');
     try {
       for (const name of fs.readdirSync(windowsApps)) {
-        if (!/^OpenAI\.Codex_.*__2p2nqsd0c76g0$/i.test(name)) continue;
+        if (!/^OpenAI\.(?:Codex|ChatGPT-Desktop)_/i.test(name)) continue;
         const candidate = path.join(windowsApps, name, 'app', 'resources', 'app.asar');
         if (fs.existsSync(candidate)) candidates.push(candidate);
       }
@@ -192,9 +192,9 @@ function locateAsar(explicitPath) {
     if (!fs.existsSync(resolved)) throw new Error(`app.asar not found: ${resolved}`);
     return resolved;
   }
-  const candidates = findCodexAsarCandidates();
+  const candidates = findDesktopAppAsarCandidates();
   if (candidates.length === 0) {
-    throw new Error('Could not locate Codex app.asar. Pass --asar <path>.');
+    throw new Error('Could not locate the ChatGPT/Codex app.asar. Pass --asar <path>.');
   }
   return candidates[0];
 }
@@ -330,7 +330,7 @@ function applyPatch(asarPath, asar, targetFile) {
     fs.rmSync(tempPath, { force: true });
     throw error;
   }
-  console.log('[INJ] RTL fix injected into Codex app.asar.');
+  console.log('[INJ] RTL fix injected into ChatGPT/Codex app.asar.');
 }
 
 function restoreBackup(asarPath) {
@@ -347,7 +347,7 @@ function main() {
   const { asarPath, mode } = parseArgs(process.argv.slice(2));
   const resolvedAsar = locateAsar(asarPath);
 
-  console.log(`Codex app.asar: ${resolvedAsar}`);
+  console.log(`ChatGPT/Codex app.asar: ${resolvedAsar}`);
   if (mode === '--restore') {
     restoreBackup(resolvedAsar);
     return;
@@ -370,7 +370,7 @@ function main() {
 
   if (mode === '--apply') {
     applyPatch(resolvedAsar, asar, targetFile);
-    console.log('Restart Codex after applying the fix.');
+    console.log('Restart ChatGPT/Codex after applying the fix.');
     return;
   }
 
@@ -381,6 +381,6 @@ try {
   main();
 } catch (error) {
   console.error(`[ERR] ${error instanceof Error ? error.message : String(error)}`);
-  console.error('If Codex is running or installed under WindowsApps, close Codex first and run PowerShell as Administrator.');
+  console.error('If ChatGPT/Codex is running or installed under WindowsApps, close it first and run PowerShell as Administrator.');
   process.exit(1);
 }

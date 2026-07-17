@@ -12,14 +12,24 @@ function Resolve-FullPath([string]$PathValue) {
   $executionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($PathValue)
 }
 
+function Get-DesktopAppExe([string]$Dir) {
+  foreach ($name in @("ChatGPT.exe", "ChatGPT Classic.exe", "Codex.exe")) {
+    $candidate = Join-Path $Dir $name
+    if (Test-Path -LiteralPath $candidate) {
+      return $candidate
+    }
+  }
+
+  return $null
+}
+
 function Test-CodexAppDir([string]$Dir) {
   if (-not $Dir) {
     return $false
   }
 
   $asar = Join-Path $Dir "resources\app.asar"
-  $exe = Join-Path $Dir "Codex.exe"
-  return (Test-Path -LiteralPath $asar) -and (Test-Path -LiteralPath $exe)
+  return (Test-Path -LiteralPath $asar) -and $null -ne (Get-DesktopAppExe $Dir)
 }
 
 function Test-IsSameOrChildPath([string]$ChildPath, [string]$ParentPath) {
@@ -43,7 +53,7 @@ function Find-CodexAppDir {
   }
 
   $processes = Get-Process -ErrorAction SilentlyContinue |
-    Where-Object { $_.ProcessName -match '^codex$' -and $_.Path }
+    Where-Object { $_.ProcessName -match '^(chatgpt|codex)$' -and $_.Path }
 
   foreach ($process in $processes) {
     $dir = Split-Path -Parent $process.Path
@@ -63,8 +73,10 @@ function Find-CodexAppDir {
     }
   }
 
-  $appxPackages = Get-AppxPackage -Name "OpenAI.Codex" -ErrorAction SilentlyContinue |
-    Sort-Object Version -Descending
+  $appxPackages = @(
+    Get-AppxPackage -Name "OpenAI.Codex" -ErrorAction SilentlyContinue
+    Get-AppxPackage -Name "OpenAI.ChatGPT-Desktop" -ErrorAction SilentlyContinue
+  ) | Sort-Object Version -Descending
 
   foreach ($package in $appxPackages) {
     $candidate = Join-Path $package.InstallLocation "app"
@@ -76,7 +88,7 @@ function Find-CodexAppDir {
   $windowsApps = Join-Path $env:ProgramW6432 "WindowsApps"
   if (Test-Path -LiteralPath $windowsApps) {
     $apps = Get-ChildItem -LiteralPath $windowsApps -Directory -ErrorAction SilentlyContinue |
-      Where-Object { $_.Name -like "OpenAI.Codex_*" } |
+      Where-Object { $_.Name -match '^OpenAI\.(Codex|ChatGPT-Desktop)_' } |
       Sort-Object LastWriteTime -Descending
 
     foreach ($app in $apps) {
@@ -87,7 +99,7 @@ function Find-CodexAppDir {
     }
   }
 
-  throw "Could not find the installed Codex app directory."
+  throw "Could not find the installed ChatGPT/Codex app directory."
 }
 
 function Assert-SafeDestination([string]$DestinationPath) {
@@ -124,13 +136,17 @@ function Find-NodeExe {
 function Write-Launcher([string]$DestinationPath) {
   $launcherPath = Join-Path (Split-Path -Parent $DestinationPath) "Start-Codex-RTL.ps1"
   $cmdLauncherPath = Join-Path (Split-Path -Parent $DestinationPath) "Start-Codex-RTL.cmd"
-  $exePath = Join-Path $DestinationPath "Codex.exe"
+  $exePath = Get-DesktopAppExe $DestinationPath
+  if (-not $exePath) {
+    throw "The copied ChatGPT/Codex app has no supported desktop executable."
+  }
+  $exeDirectory = Split-Path -Parent $exePath
   $userDataPath = Join-Path (Split-Path -Parent $DestinationPath) "UserData"
 
   $launcher = @"
 `$ErrorActionPreference = "Stop"
 `$env:CODEX_ELECTRON_USER_DATA_PATH = "$userDataPath"
-Start-Process -FilePath "$exePath"
+Start-Process -FilePath "$exePath" -WorkingDirectory "$exeDirectory"
 "@
 
   Set-Content -LiteralPath $launcherPath -Value $launcher -Encoding UTF8
@@ -155,12 +171,12 @@ $destinationAsar = Join-Path $destinationPath "resources\app.asar"
 $fixScript = Join-Path $PSScriptRoot "fix-codex-rtl.js"
 $node = Find-NodeExe
 
-Write-Host "Source Codex app: $source"
+Write-Host "Source ChatGPT/Codex app: $source"
 Write-Host "RTL copy target:  $destinationPath"
 Write-Host "Source app.asar:  $sourceAsar"
 
 if ($DryRun) {
-  Write-Host "[DRY] Would copy Codex to the target folder, patch the copied app.asar, and create a launcher."
+  Write-Host "[DRY] Would copy the desktop app to the target folder, patch app.asar, and create a launcher."
   exit 0
 }
 
@@ -172,7 +188,7 @@ if ($Force -and (Test-Path -LiteralPath $destinationPath)) {
 
 New-Item -ItemType Directory -Force -Path $destinationPath | Out-Null
 
-Write-Host "[COPY] Copying Codex app files. This can take a few minutes."
+Write-Host "[COPY] Copying ChatGPT/Codex app files. This can take a few minutes."
 $robocopyArgs = @(
   $source,
   $destinationPath,
@@ -203,7 +219,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $launcherPaths = Write-Launcher $destinationPath
-Write-Host "[OK] Patched Codex copy is ready."
+Write-Host "[OK] Patched ChatGPT/Codex copy is ready."
 Write-Host "PowerShell launcher: $($launcherPaths.PowerShell)"
 Write-Host "Double-click launcher: $($launcherPaths.Cmd)"
 

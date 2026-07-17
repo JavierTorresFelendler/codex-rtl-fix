@@ -2,7 +2,7 @@
   "name": "codex-rtl-fix",
   "version": "0.1.0",
   "private": false,
-  "description": "Local RTL rendering fix for Hebrew, Arabic, and mixed RTL/LTR text in Codex Desktop.",
+  "description": "Local RTL rendering fix for Hebrew, Arabic, and mixed RTL/LTR text in the ChatGPT/Codex desktop app.",
   "author": "Codex (AI coding agent by OpenAI)",
   "license": "MIT",
   "type": "commonjs",
@@ -11,6 +11,7 @@
   },
   "keywords": [
     "codex",
+    "chatgpt",
     "rtl",
     "hebrew",
     "arabic",
