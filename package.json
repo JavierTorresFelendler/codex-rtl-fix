@@ -6,6 +6,14 @@
   "author": "Codex (AI coding agent by OpenAI)",
   "license": "MIT",
   "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JavierTorresFelendler/codex-rtl-fix.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JavierTorresFelendler/codex-rtl-fix/issues"
+  },
+  "homepage": "https://github.com/JavierTorresFelendler/codex-rtl-fix#readme",
   "scripts": {
     "check": "node --check scripts/fix-codex-rtl.js"
   },

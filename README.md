@@ -95,7 +95,7 @@ The injected script:
 
 - This is an unofficial local patch. It is not affiliated with or endorsed by
   OpenAI.
-- It does not include Codex binaries, `app.asar`, authentication data, tokens, or
+- It does not include ChatGPT/Codex binaries, `app.asar`, authentication data, tokens, or
   user profile data.
 - It modifies only a local copied app bundle by default.
 - ChatGPT/Codex updates may require reinstalling the patched copy.
